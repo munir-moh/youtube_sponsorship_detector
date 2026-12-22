@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sqlite3
 import threading
+from sponsorship import brand_names
 
 
 def now():
@@ -53,8 +54,10 @@ class Store:
     def _analysis(row):
         if row is None:
             return None
+        result = json.loads(row["result_json"])
+        result["brands"] = brand_names(result.get("findings", []))
         return {"id": row["id"], "created_at": row["created_at"],
-                "video": json.loads(row["video_json"]), "result": json.loads(row["result_json"])}
+                "video": json.loads(row["video_json"]), "result": result}
 
     def save_analysis(self, video, result):
         with self.connection() as db:

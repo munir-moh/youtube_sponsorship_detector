@@ -60,6 +60,14 @@ class DetectionTests(unittest.TestCase):
         links = analyze("Shop https://example.com/?affiliate_id=123 and https://example.com/?ref=abc")
         self.assertEqual({f["type"] for f in links["findings"]}, {"affiliate", "possible_promotion"})
 
+    def test_brand_names_and_code_context(self):
+        result = analyze("Sponsored by Acme. Use code SAVE20 at Acme. Discount code DEAL10.")
+        self.assertEqual(result["brands"], ["Acme"])
+        code = next(f for f in result["findings"] if f["discount_code"] == "SAVE20")
+        self.assertEqual(code["brand"], "Acme")
+        unknown = next(f for f in result["findings"] if f["discount_code"] == "DEAL10")
+        self.assertIsNone(unknown["brand"])
+
     @patch("sponsorship.ai_findings")
     def test_ai_evidence_is_verified(self, ai):
         ai.return_value = [

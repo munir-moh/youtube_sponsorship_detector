@@ -90,6 +90,8 @@ button, .secondary, .primary { border-radius: 9px; font-weight: 650; font-size: 
 .video-head h3, .record-title { overflow-wrap: anywhere; }
 .video-head a, .record-link { color: var(--accent); font-size: 13px; }
 .finding { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 10px 0; }
+.brand-summary { background: #f1f4ff; border: 1px solid #dce3ff; border-radius: 10px; padding: 14px; margin-bottom: 14px; overflow-wrap: anywhere; }
+.brand-summary h3 { color: var(--accent-dark); }
 .finding-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .finding blockquote { border-left: 3px solid #a9b6ef; margin: 10px 0 0; padding: 5px 11px; color: #495772; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
 .finding .muted { margin-top: 5px; }

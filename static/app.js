@@ -99,11 +99,16 @@ function renderResult(item) {
   info.append(link);
   head.append(info);
   body.append(head);
+  const brands = el("div", null, "brand-summary");
+  brands.append(el("div", "Detected brands", "overline"));
+  const names = result.brands || [...new Set(result.findings.map((finding) => finding.brand).filter(Boolean))];
+  brands.append(el("h3", names.length ? names.join(", ") : "No brand name identified"));
+  body.append(brands);
   if (!result.findings.length) body.append(el("p", "No promotional evidence was found in the description.", "muted"));
   result.findings.forEach((finding) => {
     const box = el("div", null, "finding");
     const title = el("div", null, "finding-head");
-    title.append(el("h3", finding.brand || labels[finding.type] || "Promotion"),
+    title.append(el("h3", finding.brand || "Brand not identified"),
       el("span", finding.confidence + " signal", "badge neutral"));
     box.append(title, el("p", labels[finding.type] || finding.type, "muted"),
       el("blockquote", finding.evidence));

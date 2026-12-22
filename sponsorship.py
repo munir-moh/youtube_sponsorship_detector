@@ -14,7 +14,6 @@ LABELS = {
     "possible_promotion": "low",
 }
 
-# Keep brand capture bounded by common disclosure punctuation and phrases.
 BRAND = r"([A-Za-z0-9][A-Za-z0-9&+' -]{0,65}?)(?=\s+(?:for|and|to|with|who|use|visit|at|on)\b|[.,!;:\n\r]|$)"
 EXPLICIT = [
     re.compile(r"\b(?:this (?:video|episode|content) (?:is|was|has been) sponsored by|sponsored by|thanks to)\s+" + BRAND, re.I),
@@ -22,8 +21,19 @@ EXPLICIT = [
 ]
 AFFILIATE = re.compile(r"\b(?:affiliate (?:links?|disclosure|commission)|earn (?:a |an )?commission|commission (?:at no extra cost|from qualifying purchases))\b", re.I)
 CODE = re.compile(r"\b(?:(?:use|enter|apply|with)\s+(?:my\s+|the\s+|our\s+)?(?:promo\s+|discount\s+|coupon\s+)?code\s*[:=]?|(?:promo|discount|coupon)\s+code\s*[:=]?|code\s*[:=])\s*([A-Za-z0-9_-]{3,30})\b", re.I)
+CODE_BRAND = re.compile(r"\s+(?:at|from|for)\s+" + BRAND, re.I)
 PROMO = re.compile(r"\b(?:paid promotion|paid advertisement|sponsored content|sponsorship disclosure)\b", re.I)
 URL = re.compile(r"https?://[^\s<>]+", re.I)
+
+
+def brand_names(findings):
+    """Return distinct identified brands in their original spelling."""
+    names = {}
+    for finding in findings:
+        name = finding.get("brand")
+        if isinstance(name, str) and name.strip():
+            names.setdefault(name.strip().casefold(), name.strip())
+    return list(names.values())
 
 
 def analyze(description, use_ai=False):
@@ -47,7 +57,13 @@ def analyze(description, use_ai=False):
     for match in AFFILIATE.finditer(description):
         add("affiliate", None, match.group(0))
     for match in CODE.finditer(description):
-        add("discount_code", None, match.group(0), match.group(1))
+        brand_match = CODE_BRAND.match(description, match.end())
+        brand = brand_match.group(1) if brand_match else None
+        if brand and (not brand[0].isalpha() or brand.casefold() in {"the first purchase", "a discount"}):
+            brand_match = None
+            brand = None
+        evidence = description[match.start():brand_match.end()] if brand_match else match.group(0)
+        add("discount_code", brand, evidence, match.group(1))
     for match in PROMO.finditer(description):
         add("possible_promotion", None, match.group(0))
     for match in URL.finditer(description):
@@ -80,7 +96,8 @@ def analyze(description, use_ai=False):
                 add(kind, brand, evidence, code)
         except (ValueError, TypeError, KeyError, IndexError, requests.RequestException):
             warnings.append("AI analysis was unavailable. Rule-based findings are still shown.")
-    return {"sponsorship_detected": bool(findings), "findings": findings, "warnings": warnings}
+    return {"sponsorship_detected": bool(findings), "brands": brand_names(findings),
+            "findings": findings, "warnings": warnings}
 
 
 def ai_findings(description):
@@ -100,6 +117,7 @@ def ai_findings(description):
                     "Return JSON with a findings array. Each finding has type (explicit_sponsorship, affiliate, "
                     "discount_code, or possible_promotion), brand (string or null), evidence (an exact quote "
                     "from the description), and discount_code (string or null). "
+                    "Include the brand name in the exact evidence quote when it is identifiable. "
                     "Only report evidence of promotion. Ordinary brand mentions are insufficient. "
                     "Return an empty array when there is no evidence."
                 )},

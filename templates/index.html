@@ -23,7 +23,7 @@
   <aside class="sidebar">
     <a class="brand" href="#analyze" aria-label="SponsorScope home">
       <svg class="brand-mark"><use href="#i-mark"/></svg>
-      <span>SponsorScope<small>YOUTUBE WORKSPACE</small></span>
+      <span>SponsorScope</span>
     </a>
     <div class="nav-caption">WORKSPACE</div>
     <nav aria-label="Workspace navigation">
@@ -31,17 +31,14 @@
       <a href="#history" data-view="history"><svg><use href="#i-history"/></svg>History</a>
       <a href="#channels" data-view="channels"><svg><use href="#i-channel"/></svg>Channels</a>
     </nav>
-    <div class="sidebar-bottom"><span class="live-dot"></span><span>Local workspace<small>Stored on this device</small></span></div>
   </aside>
   <main>
     <header class="topbar">
       <div class="crumb">Workspace <span>/</span> <strong id="crumb-current">Analyze video</strong></div>
-      <div class="mode-pill"><span></span> Description analysis</div>
     </header>
     <div class="content">
       <section id="view-analyze" class="view">
         <div class="page-heading">
-          <div class="eyebrow"><span></span> VIDEO WORKSPACE</div>
           <h1>Analyze a video</h1>
           <p>Find sponsorship disclosures and promotional signals in a YouTube description.</p>
         </div>
@@ -55,7 +52,6 @@
             </div>
             {% if ai_enabled %}<label class="check"><input type="checkbox" id="use-ai"> Include AI analysis</label>{% endif %}
           </form>
-          <div class="input-note"><svg><use href="#i-info"/></svg> Results are saved to your local history.</div>
         </div>
         <div id="analyze-message" class="message" role="status" hidden></div>
         <div class="workspace-grid">
@@ -81,10 +77,9 @@
             <a class="text-link" href="#history">View history <svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-        <div class="scope-note"><svg><use href="#i-info"/></svg><span>Analysis uses the video description. A finding indicates promotional evidence and does not verify a paid agreement.</span></div>
       </section>
       <section id="view-history" class="view" hidden>
-        <div class="page-heading"><div class="eyebrow"><span></span> WORKSPACE RECORDS</div><h1>Analysis history</h1>
+        <div class="page-heading"><h1>Analysis history</h1>
           <p>Browse saved results and export your findings.</p></div>
         <div class="card">
           <div class="filter-row">
@@ -99,7 +94,7 @@
         <div id="history-message" class="message" role="status" hidden></div>
       </section>
       <section id="view-channels" class="view" hidden>
-        <div class="page-heading"><div class="eyebrow"><span></span> MONITORING</div><h1>Tracked channels</h1>
+        <div class="page-heading"><h1>Tracked channels</h1>
           <p>Follow channels and check their latest uploads for sponsorship evidence.</p></div>
         <div class="card input-card">
           <div class="section-heading"><div class="icon-tile"><svg><use href="#i-channel"/></svg></div>
@@ -108,7 +103,6 @@
             <input id="channel-input" aria-label="Channel URL, ID, or handle" placeholder="https://www.youtube.com/@creator" required>
             <button class="primary" type="submit">Track channel</button>
           </form>
-          <div class="input-note"><svg><use href="#i-info"/></svg> Existing uploads form the baseline. Future uploads are checked by the monitor.</div>
         </div>
         <div id="channel-message" class="message" role="status" hidden></div>
         <div class="card channels-card">
@@ -116,7 +110,6 @@
             <button class="secondary" id="check-all"><svg><use href="#i-refresh"/></svg> Check now</button></div>
           <div id="channel-list"></div>
         </div>
-        <div class="scope-note"><svg><use href="#i-info"/></svg><span>For continuous checks, run <code>flask --app app monitor</code> in a separate terminal. Webhook subscriptions are optional.</span></div>
       </section>
     </div>
   </main>
