@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 """Local YouTube sponsorship dashboard and API."""
 import csv
 import hashlib
@@ -20,19 +19,10 @@ from dataclass.detector import YoutubeSponsorshipDetector
 from dataclass.publication import Publication
 from storage import Store
 from youtube import CHANNEL_ID, InputError, YouTubeAPI, YouTubeError, video_id
-=======
-from flask import Flask, request
-from markupsafe import Markup
-import traceback
-from youtube import YouTubeAPI
-from dataclass.publication import Publication
-from agents.detector.detector import YoutubeSponsorshipDetector
->>>>>>> 4215df41f2b64beec0a37445668ad00c610ebaa5
 
 load_dotenv()
 
 
-<<<<<<< HEAD
 def create_app(config=None):
     app = Flask(__name__)
     app.config.update(
@@ -50,14 +40,6 @@ def create_app(config=None):
     youtube = app.config.get("YOUTUBE_CLIENT") or YouTubeAPI(app.config["YOUTUBE_API_KEY"])
     detector = YoutubeSponsorshipDetector()
     app.extensions["sponsorship_store"] = store
-=======
-@app.route('/')
-def home():
-    # YoutubeSponsorshipDetector().crew().kickoff(inputs={
-    #     "description": "@nala.money - sure update for FX transfer this period and beyond. Download @nala.money app with my code SABINUS. use to send love home and get the “investor”.",
-    # })
-    return "Hello, Flask!"
->>>>>>> 4215df41f2b64beec0a37445668ad00c610ebaa5
 
     def webhook_ready():
         return bool(app.config["WEBHOOK_BASE_URL"].startswith("https://")
